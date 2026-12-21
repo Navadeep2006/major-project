@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Major Project · Medical reader</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header><div class="bar"><strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#69efdd" stroke-width="3"><circle cx="14" cy="14" r="12"/><path d="M23 23l9 9M14 8v12M8 14h12"/></svg>Major Project</strong>
+<nav><button id="home">Workspace</button><button id="guide">How it works</button></nav><small>● &nbsp; Cloud demo</small></div></header>
+<main><section id="input">
+<div class="intro"><canvas id="dna" aria-hidden="true"></canvas>
+<div class="heroText"><div class="eyebrow">MEDICAL READER</div>
+<h1>Medical research,<br><em>made clear.</em></h1>
+<p>Summarize articles, explore medical terms and scan handwritten prescriptions on the server. Use synthetic samples only.</p>
+<div class="row"><button id="scanOpen"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15M1 12H23"/></svg>Scan a report</button><button id="demo">Try an example ↗</button></div></div></div>
+<div class="workspace"><div class="paper editor">
+<div class="row"><h2>Article text</h2><label class="btn" for="file"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3M6 9l6-6 6 6M3 15v6h18v-6"/></svg>Import .txt<input id="file" type="file" accept=".txt,text/plain"></label></div>
+<textarea id="article" maxlength="30000" placeholder="Paste an English medical article or research abstract here…" aria-label="Article text"></textarea>
+<div class="row subtle"><span id="count">0 words</span><span id="origin"></span><button id="clear">Clear</button></div>
+<details id="extra"><summary>Reference summary <span>· optional for ROUGE scoring</span></summary><textarea id="ref" maxlength="6000" placeholder="Paste a human-written summary to compare results…" aria-label="Reference summary"></textarea></details>
+</div>
+<div class="paper settings"><h2>Summary length</h2>
+<p class="help">Choose how much of the article to keep.</p>
+<div class="choices" role="group" aria-label="Summary length">
+<button data-p="25" aria-pressed="false"><i></i>Brief<span>25%</span></button><button data-p="40" aria-pressed="true"><i></i>Balanced<span>40%</span></button><button data-p="60" aria-pressed="false"><i></i>Detailed<span>60%</span></button>
+</div><button class="primary" id="run">Summarize article &nbsp; →</button>
+<div id="estimate" aria-live="polite"></div></div></div></section>
+<div role="alert" id="error"></div>
+<section id="output" hidden>
+<div class="row top"><button id="back">← Edit article</button><button id="copy">Copy summary</button><button id="save">↓ Download</button></div>
+<h1>Article summary</h1><p id="stats"></p>
+<div class="grid"><div class="paper"><div class="row"><h2>Key sentences</h2><small id="matches"></small></div><p class="help">Select a highlighted term for its meaning or a sentence number to inspect the source.</p><div id="lines"></div>
+<details><summary>Check a draft against the article</summary>
+<p class="help">Edit the summary or paste your own. Only exact sentences count as matches. Review paraphrases and possible omissions in context.</p>
+<textarea id="draft" maxlength="30000" aria-label="Draft summary"></textarea>
+<button class="primary" id="audit">Check draft</button>
+<div id="report" aria-live="polite"></div></details>
+<details><summary>Reading &amp; evaluation metrics</summary><div id="metrics"></div></details>
+<details id="original"><summary>Full article</summary><div id="full"></div></details></div>
+<aside><div class="paper"><h2>Term guide</h2><input type="search" id="filter" placeholder="Find a term…" aria-label="Find a term"><div id="empty" hidden>No matching terms</div><p class="help">Definitions provide context and may come from outside the article.</p><div id="terms"></div></div></aside></div>
+</section>
+<footer>For educational use only. Read the full article for context. This tool does not provide medical advice.</footer>
+</main>
+<dialog id="dialog" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close">Close ×</button></div><div id="body"></div></dialog>
+<dialog id="scanner" aria-labelledby="scanTitle">
+<div class="row"><h2 id="scanTitle">Scan a report or prescription</h2><button id="dismiss">Close ×</button></div>
+<p>Choose a photo or PDF up to 15 MB. Upload the whole prescription upright. Major Project finds and reads English handwriting one page at a time.</p>
+<div class="row"><select id="mode" aria-label="Recognition mode"><option value="rx">Whole prescription</option><option value="print">Printed report</option><option value="hand">Single handwritten line</option></select>
+<input type="file" id="photo" accept="image/jpeg,image/png,image/webp,application/pdf" aria-label="Report file">
+<label>PDF page <input type="number" value="1" min="1" id="page"></label>
+<button class="primary" id="extract">Extract text</button></div>
+<p id="feedback" role="status"></p>
+<div id="review" hidden>
+<p class="warn">OCR can invent or omit words and mix up columns. Check every name, value, decimal and unit. Mark unreadable parts [unclear]. Confirm unclear prescriptions with the prescriber or pharmacist before use.</p>
+<details id="regions" hidden><summary>Compare detected lines with the original</summary><div id="crops"></div></details><div class="compare"><div><img id="preview" alt="Original scan. Click to enlarge."></div><textarea aria-label="Correct extracted text" id="transcript" spellcheck="false"></textarea></div>
+<label><input type="checkbox" id="verified"> I checked the text against the original.</label>
+<button id="patient" class="primary" disabled>Create patient report</button>
+<button id="append" class="primary" disabled>Add to editor</button>
+<section id="patientView" hidden><div class="row"><h2>Patient report</h2><button id="downloadPatient">Download report</button></div>
+<div id="patientBody"></div></section></div></dialog>
+<script src="./bridge.js"></script><script src="./app.js"></script></body></html>

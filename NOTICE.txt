@@ -1,0 +1,16 @@
+models/albert — ALBERT base v2, https://huggingface.co/albert/albert-base-v2
+Apache License 2.0, see models/albert/LICENSE.
+
+models/ner — Allen Institute for Artificial Intelligence, SciSpaCy en_ner_bionlp13cg_md 0.5.4.
+https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bionlp13cg_md-0.5.4.tar.gz
+Unmodified model directory, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+
+data/train.* and data/test.* — First 200 training and 40 test pairs with review DOIs from
+Ashwin Devaraj, Iain Marshall, Byron Wallace and Junyi Jessy Li (2021).
+Paragraph-level Simplification of Medical Texts. https://aclanthology.org/2021.naacl-main.395/
+https://github.com/AshOlogn/Paragraph-level-Simplification-of-Medical-Texts/tree/main/data/data-1024
+Repository license CC BY 4.0 (data/LICENSE). Original reviews credited by DOI in the matching .doi files.
+Example uses test pair 1, https://doi.org/10.1002/14651858.CD001290.pub2
+
+data/topics.json — English health topic excerpts, titles, aliases and links from MedlinePlus.gov,
+U.S. National Library of Medicine, https://medlineplus.gov/xml.html (19 December 2026).
