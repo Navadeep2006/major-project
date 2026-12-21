@@ -14,7 +14,8 @@ def handwritten():
     from transformers import TrOCRProcessor, VisionEncoderDecoderModel
     folder=Path(__file__).parent/'models'/'handwriting'
     try:
-        return (TrOCRProcessor.from_pretrained(folder,local_files_only=True),
+        # Native SentencePiece avoids protobuf 7 conversion in Streamlit (protobuf <7).
+        return (TrOCRProcessor.from_pretrained(folder,local_files_only=True,use_fast=False),
                 VisionEncoderDecoderModel.from_pretrained(folder,local_files_only=True).eval())
     except (OSError,ValueError,ImportError) as exc:
         raise ValueError('Handwriting model unavailable. Run setup_handwriting.py first.') from exc
