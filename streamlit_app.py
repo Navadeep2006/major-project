@@ -1,4 +1,7 @@
 import base64
+import os
+os.environ["HF_HUB_DISABLE_XET"]="1"
+os.environ["HF_HUB_DOWNLOAD_TIMEOUT"]="90"
 from pathlib import Path
 from threading import Lock
 import streamlit as st
@@ -36,9 +39,10 @@ def respond(req):
     if route=='/scan':
         from scanner import scan
         if len(data)>20971520:raise ValueError('File too large.')
-        if req['mode'] in ('hand','rx') and not (root/'models/handwriting/pytorch_model.bin').exists():
+        if req['mode'] in ('hand','rx') and not all((root/'models/handwriting'/name).is_file() for name in ('config.json','preprocessor_config.json','tokenizer_config.json','special_tokens_map.json','sentencepiece.bpe.model','pytorch_model.bin')):
             from setup_handwriting import snapshot_download
             snapshot_download('microsoft/trocr-small-handwritten',local_dir=root/'models/handwriting',
+                              revision='b4648cfa171985a6745f37ddd637e98c0da958ac',max_workers=2,
                               allow_patterns=['*.json','*.model','pytorch_model.bin'])
         return scan(base64.b64decode(data,validate=True),int(req['page']),req['mode'])
     from engine import analyze,audit,verify
@@ -55,7 +59,10 @@ if req and req['id']!=reply.get('id'):
             result=respond(req)
     except ValueError as e:
         result={'error':str(e)}
-    except Exception:
-        result={'error':'Processing failed. Try a smaller sample or check the server logs.'}
+    except Exception as exc:
+        import traceback
+        traceback.print_tb(exc.__traceback__)
+        print(type(exc).__name__,flush=True)
+        result={'error':f'Processing failed ({type(exc).__name__}). Try again or check server logs.'}
     st.session_state.reply={'id':req['id'],'data':result}
     st.rerun()
