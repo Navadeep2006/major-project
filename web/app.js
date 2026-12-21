@@ -70,11 +70,11 @@ $('run').onclick=async()=>{
  try{
  const d=await request('/analyze',{text:$('article').value,ref:$('ref').value,pct})
  render(d)
- $('output').hidden=false;$('input').hidden=true;scrollTo(0,0)
+ $('output').hidden=false;$('input').hidden=true;$('reader').scrollTo({top:0,behavior:'instant'})
  }catch(e){$('error').textContent=e.message}
  finally{b.disabled=false;b.textContent=old;$('input').inert=false}
 }
-$('back').onclick=()=>{$('output').hidden=true;$('input').hidden=false;scrollTo(0,0)}
+$('back').onclick=()=>{$('output').hidden=true;$('input').hidden=false;$('reader').scrollTo({top:0,behavior:'instant'})}
 $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(summary);$('copy').textContent='Copied ✓'}
  catch{$('copy').textContent='Use download'}

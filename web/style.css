@@ -162,7 +162,7 @@ nav button{font-size:12px;padding:6px}
 }
 @media(max-width:460px){.heroText h1{max-width:55%}#dna{top:16px}.bar strong{font-size:23px}}
 @media(prefers-reduced-motion:no-preference){
-html{scroll-behavior:smooth}
+#reader{scroll-behavior:smooth}
 @keyframes arrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 .heroText>* , .paper,dialog[open],#output h1,#review,details[open]>:not(summary){animation:arrive .42s ease-out backwards}
 .heroText p,.settings{animation-delay:.09s}
@@ -183,4 +183,9 @@ button.primary:disabled{background:linear-gradient(100deg,#02524f,#118882,#02524
 #patient:disabled{cursor:default}
 body{min-height:100vh;min-height:100dvh}dialog{max-height:90dvh}
 @media(max-width:520px){.bar strong{font-size:17px;gap:4px}.bar strong svg{width:22px}nav button{font-size:11px;padding:2px}.bar small{font-size:10px;padding:4px}}
-html{height:100%;overflow-y:auto}body{margin:0}
+/* Streamlit disables document scrolling in component frames. */
+html,body{height:100%;min-height:0;overflow:hidden;margin:0}
+#reader{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain}
+#reader:focus-visible{outline-offset:-3px}
+body:has(dialog[open]) #reader{overflow-y:hidden}
+dialog{overflow-y:auto;overscroll-behavior:contain}
