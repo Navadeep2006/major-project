@@ -5,7 +5,7 @@ numpy==1.26.4
 spacy==3.7.5
 transformers==4.51.3
 tokenizers==0.21.4
-sentencepiece==0.2.3
+sentencepiece==0.2.0
 safetensors==0.8.0
 setuptools<81
 click==8.2.1
