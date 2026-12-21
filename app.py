@@ -66,9 +66,9 @@ if __name__=='__main__':
         if i+1>=len(sys.argv):sys.exit('Usage: python app.py [--port PORT] [--no-browser]')
         port=int(sys.argv[i+1])
     try:server=ThreadingHTTPServer(('127.0.0.1',port),App)
-    except OSError as e:sys.exit(f'Could not start Major Project on 127.0.0.1:{port}: {e}')
+    except OSError as e:sys.exit(f'Could not start Lens on 127.0.0.1:{port}: {e}')
     url=f'http://127.0.0.1:{port}'
-    print('Major Project ready at',url,flush=True)
+    print('Lens ready at',url,flush=True)
     if '--no-browser' not in sys.argv:Timer(.5,webbrowser.open,args=[url]).start()
     try:server.serve_forever()
     except KeyboardInterrupt:server.server_close()

@@ -1,10 +1,10 @@
-# Run Major Project
+# Run Lens
 
 Extract the ZIP to a short writable path. Use 64-bit Python 3.12. Internet is needed for first-time dependency installation.
 
 **Windows x64** — Double-click Start.bat. Keep the terminal open.
 
-**Linux x64 / macOS** — Open a terminal in the extracted Major Project folder and run
+**Linux x64 / macOS** — Open a terminal in the extracted Lens folder and run
 
     python3.12 -m venv .venv
     source .venv/bin/activate
@@ -19,7 +19,7 @@ Optional commands from the activated environment
     python rank.py
     python glossary.py
 
-The second command retrains the ranker and runs held-out evaluation. The third refreshes MedlinePlus data online. Restart Major Project after either command.
+The second command retrains the ranker and runs held-out evaluation. The third refreshes MedlinePlus data online. Restart Lens after either command.
 
 ## Streamlit deployment
 

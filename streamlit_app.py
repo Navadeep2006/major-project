@@ -4,7 +4,23 @@ from threading import Lock
 import streamlit as st
 from streamlit.components.v1 import declare_component
 
-st.set_page_config(page_title='Major Project',layout='wide',initial_sidebar_state='collapsed')
+st.set_page_config(page_title='Lens',layout='wide',initial_sidebar_state='collapsed')
+# The component owns the viewport and scrolling, including modal dialogs.
+st.markdown("""
+<style>
+[data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu, footer,
+[data-testid="stElementContainer"]:has([data-testid="stMarkdown"]) {display:none!important}
+[data-testid="stMainBlockContainer"], .block-container {
+    max-width:none!important;width:100%!important;padding:0!important;margin:0!important;
+}
+[data-testid="stVerticalBlock"] {gap:0!important}
+iframe[title$="lens"] {
+    display:block;width:100%!important;height:100vh!important;height:100dvh!important;
+    border:0!important;
+}
+[data-testid="stAppViewContainer"],[data-testid="stMain"] {background:#071d30}
+</style>
+""", unsafe_allow_html=True)
 root=Path(__file__).parent
 component=declare_component('lens',path=str(root/'web'))
 

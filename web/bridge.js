@@ -1,6 +1,6 @@
 const sendCloud=(type,fields)=>parent.postMessage({isStreamlitMessage:true,type:'streamlit:'+type,...fields},'*')
 const pending=new Map()
-function resizeCloud(){sendCloud('setFrameHeight',{height:Math.ceil(document.body.getBoundingClientRect().height)+20})}
+function resizeCloud(){sendCloud('setFrameHeight',{height:window.innerHeight})}
 addEventListener('message',event=>{
  if(event.source!==parent||event.data.type!=='streamlit:render')return
  const reply=event.data.args.reply
@@ -29,4 +29,4 @@ async function cloudFetch(path,opts={}){
  })
 }
 sendCloud('componentReady',{apiVersion:1})
-new ResizeObserver(resizeCloud).observe(document.body)
+addEventListener('resize',resizeCloud)

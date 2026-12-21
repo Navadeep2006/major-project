@@ -2,7 +2,7 @@
 :root{--ink:#153932;--green:#106551;--muted:#566d69;--line:#d9e4df;--pale:#e6f4eb}
 body{margin:0;color:var(--ink);font:16px/1.55 system-ui,sans-serif;background:#f7f8f3;min-height:100vh}
 header{background:#ffffffda;border-bottom:1px solid var(--line)}
-.bar,main{width:min(1120px,92%);margin:auto}
+.bar,main{width:min(1520px,92%);margin:auto}
 .bar,.row,strong,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .bar{height:76px;font-size:14px;color:var(--muted)}
 strong{font:bold 30px Georgia;letter-spacing:-1px;color:var(--ink)}
@@ -181,5 +181,6 @@ button.primary:disabled{background:linear-gradient(100deg,#02524f,#118882,#02524
 .finding p{margin:5px 0}
 #patient{display:block;margin-top:12px}
 #patient:disabled{cursor:default}
-body{min-height:0}dialog{max-height:75vh}
+body{min-height:100vh;min-height:100dvh}dialog{max-height:90dvh}
 @media(max-width:520px){.bar strong{font-size:17px;gap:4px}.bar strong svg{width:22px}nav button{font-size:11px;padding:2px}.bar small{font-size:10px;padding:4px}}
+html{height:100%;overflow-y:auto}body{margin:0}

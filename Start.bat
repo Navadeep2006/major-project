@@ -7,7 +7,7 @@ if exist ".venv\lens-scan-ready" goto run
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto failed
 echo installed > ".venv\lens-scan-ready"
 :run
-echo Starting Major Project. Leave this window open while reading.
+echo Starting Lens. Leave this window open while reading.
 ".venv\Scripts\python.exe" app.py || goto failed
 exit /b
 :failed

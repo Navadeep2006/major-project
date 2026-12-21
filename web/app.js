@@ -83,7 +83,7 @@ $('copy').onclick=async()=>{
 $('save').onclick=()=>{
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([exportText],{type:'text/plain'}))
- a.download='Major Project-summary.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ a.download='Lens-summary.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 $('close').onclick=()=>$('dialog').close()
 function openBox(title){
@@ -185,7 +185,7 @@ function render(d){
  '\nDefinition text found in article: '+terms.filter(t=>t.support!==null).length+' of '+terms.filter(t=>t.info).length+' available explanations.'+
  '\n\nPatel et al. (2022) reported ROUGE-1 0.3789 and ROUGE-L 0.2084. Dataset, references and scoring settings have not been confirmed to match, so no direct comparison is made.'
  document.querySelectorAll('#output details').forEach(e=>e.open=false)
- exportText='Major Project | Article summary\n\n'+lines.map((s,j)=>'[S'+(ids[j]+1)+'] '+s).join('\n\n')+'\n\nTerm guide · external context\n'+terms.map(t=>t.term+' — '+(t.info||'No definition available')+' '+(t.url||'')).join('\n\n')+'\n\n'+$('metrics').textContent+'\n\nSource\n'+$('full').textContent
+ exportText='Lens | Article summary\n\n'+lines.map((s,j)=>'[S'+(ids[j]+1)+'] '+s).join('\n\n')+'\n\nTerm guide · external context\n'+terms.map(t=>t.term+' — '+(t.info||'No definition available')+' '+(t.url||'')).join('\n\n')+'\n\n'+$('metrics').textContent+'\n\nSource\n'+$('full').textContent
 }
 
 let scanJob=0
@@ -262,10 +262,10 @@ $('home').onclick=()=>{
  $('article').scrollIntoView({block:'center'})
 }
 $('guide').onclick=()=>{
- const body=openBox('How Major Project works')
+ const body=openBox('How Lens works')
  for(const [title,copy] of [
  ['1   Bring in your text','Paste English text, import a text file or scan a photo or PDF. For a prescription, choose Whole prescription and review every detected line before adding it.'],
- ['2   Choose a length','Major Project selects sentences from the original article. Brief, Balanced and Detailed control the approximate amount retained.'],
+ ['2   Choose a length','Lens selects sentences from the original article. Brief, Balanced and Detailed control the approximate amount retained.'],
  ['3   Check the source','Select a sentence number to read the original context or a highlighted term to see its explanation. Use the draft checker to compare your own wording.']
  ]){add(body,'h3',title);add(body,'p',copy)}
  add(body,'p','OCR and summaries can miss or misread details. Confirm unclear prescriptions with a pharmacist or prescriber.','warn')
@@ -403,8 +403,8 @@ $('patient').onclick=()=>{
 }
 $('downloadPatient').onclick=()=>{
  const link=document.createElement('a')
- link.href=URL.createObjectURL(new Blob(['Major Project patient report\n\n'+$('patientBody').innerText],{type:'text/plain;charset=utf-8'}))
- link.download='Major Project-patient-report.txt'
+ link.href=URL.createObjectURL(new Blob(['Lens patient report\n\n'+$('patientBody').innerText],{type:'text/plain;charset=utf-8'}))
+ link.download='Lens-patient-report.txt'
  link.click()
  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
 }
