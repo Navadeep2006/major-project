@@ -26,3 +26,4 @@ The second command retrains the ranker and runs held-out evaluation. The third r
 Use Python 3.12 and streamlit_app.py. Use synthetic inputs only. The cloud service processes text and scans remotely. The handwriting model downloads from microsoft/trocr-small-handwritten on first use. Run python setup_handwriting.py before offline handwriting recognition.
 
 For local mode, open Start.bat. The local server uses the browser directly.
+For the Python 3.12 Community Cloud deployment, select cloud_app.py and choose Python 3.12 in Advanced settings before deploying. The default Python 3.14 cannot install torch 2.6.0.
